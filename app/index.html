@@ -10,9 +10,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Ritmo">
+<meta name="apple-mobile-web-app-title" content="Mata Preguiça">
 <meta name="description" content="Treino, dieta, água e estudos num plano feito para você.">
-<title>Ritmo</title>
+<title>Mata Preguiça</title>
 <style>
 :root{--bg:#0f1115;--s1:#171a20;--s2:#1e222a;--s3:#262b34;--ln:rgba(255,255,255,.07);--ln2:rgba(255,255,255,.13);--tx:#eef0f3;--mut:#99a0ac;--ac:#c6f24e;--act:#1a2306;--sys:#c6f24e;--wt:#5aa9ff;--pr:#ffb547;--st:#a58bff;--cd:#ff8a5c;--ok:#4fd18b;--bad:#ff6b6b;--r:16px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -207,9 +207,13 @@ nav button.on{color:var(--ac)}
 .daysel{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
 .daysel button{padding:0;min-height:56px;border-radius:14px;font-weight:700;font-size:13px;background:var(--s1);border:1.5px solid var(--ln2)}
 .daysel button.on{background:var(--ac);border-color:var(--ac);color:var(--act)}
-.hero-ob{display:flex;flex-direction:column;justify-content:center;flex:1;gap:16px}
-.logo{width:64px;height:64px;border-radius:18px;background:var(--ac);display:grid;place-items:center}
-.logo svg{width:38px;height:38px}
+.hero-ob{display:flex;flex-direction:column;justify-content:center;flex:1;gap:14px}
+.cover{position:relative;height:min(300px,38vh);border-radius:22px;overflow:hidden;background:var(--s1);flex:none}
+.cover img{width:100%;height:100%;object-fit:cover;object-position:50% 42%;display:block}
+.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(15,17,21,.92))}
+.cover>div{position:absolute;left:18px;right:18px;bottom:16px;z-index:1}
+.cover b{display:block;font-size:30px;font-weight:850;letter-spacing:-.03em;line-height:1;color:var(--ac);text-shadow:0 2px 12px rgba(0,0,0,.5)}
+.cover span{font-size:13px;color:#d9dde4}
 .fs{display:grid;gap:10px;margin:8px 0}
 .fs div{display:flex;gap:12px;align-items:center;font-size:14px;color:#c6ccd6}
 .fs i{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--s1);color:var(--ac);flex:none}.fs i svg{width:19px;height:19px}
@@ -572,11 +576,11 @@ function cfgSet(k,v){const n=parseFloat(String(v).replace(',','.'));if(n>=0){S.c
 function featSet(k){S.feat[k]=!S.feat[k];save();navInit();render()}
 function suplSet(k,v){S.supl[k]=String(v).slice(0,30)||S.supl[k];save();render()}
 function suplIcs(){const t=(S.supl.t||'08:00').replace(':',''),d=new Date(),ds=d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate()),st=d.toISOString().replace(/[-:]/g,'').slice(0,15)+'Z',nm=S.supl.n.replace(/[,;\\]/g,' ');
-  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Ritmo//PT-BR','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:supl-'+Date.now()+'@ritmo','DTSTAMP:'+st,'DTSTART:'+ds+'T'+t+'00','DURATION:PT10M','RRULE:FREQ=DAILY','SUMMARY:Tomar '+nm,'DESCRIPTION:Abra o Ritmo e marque como tomado.','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Tomar '+nm,'TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Mata Preguiça//PT-BR','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:supl-'+Date.now()+'@ritmo','DTSTAMP:'+st,'DTSTART:'+ds+'T'+t+'00','DURATION:PT10M','RRULE:FREQ=DAILY','SUMMARY:Tomar '+nm,'DESCRIPTION:Abra o Mata Preguiça e marque como tomado.','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Tomar '+nm,'TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
   if(/iP(hone|ad|od)/.test(navigator.userAgent)){location.href='data:text/calendar;charset=utf-8,'+encodeURIComponent(ics);return}
   const url=URL.createObjectURL(new Blob([ics],{type:'text/calendar'})),a=document.createElement('a');a.href=url;a.download='lembrete.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);toast('Abra o arquivo baixado para criar o lembrete')}
-function exportar(){const nm='ritmo-backup-'+today()+'.json',b=new Blob([JSON.stringify(S)],{type:'application/json'});
-  try{const f=new File([b],nm,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:'Backup Ritmo'}).catch(()=>{});return}}catch(e){}
+function exportar(){const nm='mata-preguica-backup-'+today()+'.json',b=new Blob([JSON.stringify(S)],{type:'application/json'});
+  try{const f=new File([b],nm,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:'Backup Mata Preguiça'}).catch(()=>{});return}}catch(e){}
   const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=nm;a.click()}
 function importar(f){const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!o.v||!o.days)throw 0;S=o;mig();save();navInit();render(true);toast('Backup restaurado')}catch(e){toast('Arquivo inválido')}};r.readAsText(f)}
 function resetar(){if(confirm('Apagar todos os seus dados e recomeçar?')&&confirm('Tem certeza? Faça um backup antes se quiser guardar.')){localStorage.removeItem(KEY);location.reload()}}
@@ -628,7 +632,7 @@ function opt(sel,label,sub,on,multi){return '<button class="opt'+(multi?' m':'')
 function obRender(){const el=$('#ob'),st=obStep(),A=OB.A,vis=obVisible(),n=vis.length;let b='';
   const prog=OB.i/(n-1);
   if(st.ty==='intro'){
-    b='<div class="hero-ob"><div class="logo">'+ic('pulse',2.4).replace('currentColor','#1a2306')+'</div><h2 style="font-size:32px">Seu plano de treino, dieta e rotina, feito para você.</h2><p class="lead">Responda algumas perguntas rápidas. Em 2 minutos você recebe:</p>'
+    b='<div class="hero-ob"><div class="cover"><img src="capa.jpg" alt="Capa do Mata Preguiça"><div><b>Mata Preguiça</b><span>treino, dieta e rotina</span></div></div><h2 style="font-size:30px">Seu plano de treino, dieta e rotina, feito para você.</h2><p class="lead">Responda algumas perguntas rápidas. Em 2 minutos você recebe:</p>'
      +'<div class="fs"><div><i>'+ic('gym')+'</i>Treino montado para o seu nível, local e dias livres, com animação de cada exercício</div><div><i>'+ic('food')+'</i>Dieta calculada pelo seu peso, objetivo e horários</div><div><i>'+ic('drop')+'</i>Meta de água, estudos e hábitos do dia</div><div><i>'+ic('chart')+'</i>Gráficos da sua evolução</div><div><i>'+ic('lock')+'</i>Seus dados ficam só no seu celular</div></div></div>';
   }else if(st.ty==='sum'){
     const C=calc(A),wk=genWorkout(A),H=A.health||[];const med=H.filter(x=>['pressao','diabetes','coracao','renal','gestante'].includes(x));
@@ -867,7 +871,7 @@ function weekStart(d){const t=parse(d);t.setDate(t.getDate()-((t.getDay()+6)%7))
 /* ============ TELAS ============ */
 function greet(){const h=new Date().getHours();return h<5?'Boa noite':h<12?'Bom dia':h<18?'Boa tarde':'Boa noite'}
 function topbar(){const t=today(),p=t.split('-'),MN=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
-  const T={hoje:greet()+', '+esc((S.prof.name||'').trim().split(' ')[0]),treino:'Treino',dieta:'Dieta e água',estudo:'Estudos',livre:'Livre',evo:'Evolução',perfil:'Perfil'}[tab]||'Ritmo';
+  const T={hoje:greet()+', '+esc((S.prof.name||'').trim().split(' ')[0]),treino:'Treino',dieta:'Dieta e água',estudo:'Estudos',livre:'Livre',evo:'Evolução',perfil:'Perfil'}[tab]||'Mata Preguiça';
   $('#top').innerHTML='<div class="in"><h1>'+T+'<small>'+DIAS[dow(t)]+', '+(+p[2])+' de '+MN[+p[1]-1]+'</small></h1></div>'}
 function nextMeal(){const t=today(),dd=day(),now=new Date(),nm=now.getHours()*60+now.getMinutes();const ms=mealsOf(t).filter(m=>!dd.meals.includes(m.id));if(!ms.length)return null;return ms.find(m=>toMin(m.h)>=nm-60)||ms[ms.length-1]}
 function goalRow(g){return '<button class="q'+(g.done?' done':'')+'" style="--c:'+g.c+'" onclick="'+(g.act||'go(\''+g.tab+'\')')+'"><span class="qi">'+ic(g.done?'check':g.ic)+'</span><span class="qb"><span class="qt">'+esc(g.l)+(g.mand?'':'<span class="op">extra</span>')+'</span><span class="qs" style="display:block">'+esc(g.s)+'</span>'+bar(g.done?1:g.f,g.done?'var(--ok)':g.c)+'</span></button>'}
@@ -966,7 +970,7 @@ function perfil(){const P=S.prof,c=S.cfg,C=calc(P);let h='';
    +(S.feat.supl?'<div class="row nw" style="padding:4px 0 10px"><input value="'+esc(S.supl.n)+'" maxlength="30" onchange="suplSet(\'n\',this.value)" aria-label="Nome" style="flex:1"><input type="time" value="'+esc(S.supl.t)+'" onchange="suplSet(\'t\',this.value)" aria-label="Horário" style="width:120px"></div><button class="w100" onclick="suplIcs()">Criar lembrete diário no calendário</button>':'')
    +'<div class="tg"><div>Contador Livre<small>Tempo longe de um hábito, sem dizer qual</small></div><button class="sw'+(S.feat.free?' on':'')+'" onclick="featSet(\'free\')" aria-label="Contador Livre" aria-pressed="'+!!S.feat.free+'"></button></div></div>';
   h+='<div class="card"><div class="ch3"><h3>Seus dados</h3></div><p class="tag" style="margin-bottom:12px">Tudo fica só neste aparelho: não há conta nem servidor. Faça backup para trocar de celular.</p><div class="row"><button style="flex:1" onclick="exportar()">Fazer backup</button><button style="flex:1" onclick="$(\'#imp\').click()">Restaurar</button></div><button class="d w100" style="margin-top:8px" onclick="resetar()">Apagar tudo</button></div>';
-  h+='<p class="tag" style="text-align:center;margin:12px 10px 0">O Ritmo dá estimativas para começar e não substitui médico, nutricionista ou educador físico.</p>';
+  h+='<p class="tag" style="text-align:center;margin:12px 10px 0">O Mata Preguiça dá estimativas para começar e não substitui médico, nutricionista ou educador físico.</p>';
   return h}
 
 /* ============ LIVRE ============ */
